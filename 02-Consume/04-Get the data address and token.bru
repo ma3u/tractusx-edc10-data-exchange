@@ -1,0 +1,49 @@
+meta {
+  name: 04-Get the data address and token
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{consumer_mgmt}}/edrs/{{transfer_process_id}}/dataaddress?auto_refresh=true
+  body: none
+  auth: none
+}
+
+params:query {
+  auto_refresh: true
+}
+
+headers {
+  X-Api-Key: {{connector_api_key}}
+}
+
+tests {
+  const b = res.getBody() || {};
+  test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+  test("endpoint is the provider data endpoint behind siglet", function () { expect(b.endpoint).to.contain(bru.getEnvVar("dataplane_internal")); });
+  test("token present", function () { expect(b.authorization).to.be.a("string").and.not.empty; });
+  if (res.getStatus() === 200 && b.endpoint && b.authorization) {
+    bru.setVar("dataplane_endpoint", b.endpoint.replace(bru.getEnvVar("dataplane_internal"), bru.getEnvVar("dataplane_public")));
+    bru.setVar("edr_token", b.authorization);
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("transfer_process_id")) {
+    throw new Error("No EDR yet: send 02-Consume/03-Wait for the EDR first (it must report 'EDR ready').");
+  }
+}
+
+docs {
+  **Who:** Alice → her connector (`GET /v4/edrs/{transferProcessId}/dataaddress?auto_refresh=true`).
+
+  **What:** reads the EDR: where to fetch the data, and with which token.
+
+  **Look at:**
+  - `endpoint`: Bob's **data endpoint** behind siglet (`http://tx-data-proxy:8080/provider`, rewritten to `localhost:19190` for you). Not the control plane, not the backend.
+  - `authorization`: the access token (JWT, `expiresIn` 300 s, refreshed automatically with `auto_refresh=true`).
+  - `refreshEndpoint` / `refreshToken`: how the token is renewed.
+
+  The test saves `dataplane_endpoint` and `edr_token` for the next step.
+}

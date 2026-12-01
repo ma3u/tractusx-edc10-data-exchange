@@ -1,0 +1,23 @@
+meta {
+  name: 03-Delete the access policy
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{provider_mgmt}}/policydefinitions/{{access_policy_id}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{connector_api_key}}
+}
+
+tests {
+  test("deleted (204)", function () { expect(res.getStatus()).to.equal(204); });
+}
+
+docs {
+  **Who:** Bob → Management API (`DELETE /v4/policydefinitions/{id}`).
+}
