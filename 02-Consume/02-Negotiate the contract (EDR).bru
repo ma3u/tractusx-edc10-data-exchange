@@ -51,6 +51,7 @@ tests {
   test("negotiation started (200)", function () { expect(res.getStatus()).to.equal(200); });
   test("negotiation id returned", function () { expect(res.getBody()["@id"]).to.be.a("string").and.not.empty; });
   bru.setVar("negotiation_id", res.getBody()["@id"]);
+  bru.setVar("transfer_process_id", "");
 }
 
 script:pre-request {

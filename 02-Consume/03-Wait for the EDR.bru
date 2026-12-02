@@ -67,6 +67,7 @@ script:pre-request {
   if (!bru.getVar("negotiation_id")) {
     throw new Error("No negotiation yet: send 02-Consume/02-Negotiate the contract (EDR) first.");
   }
+  bru.setVar("transfer_process_id", "");
 }
 
 docs {
