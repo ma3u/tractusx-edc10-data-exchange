@@ -42,3 +42,8 @@ Tags: `smoke`, `provide`, `consume`, `cleanup` (the folders), `positive` / `nega
 
 [Onboarding and identity](https://github.com/ma3u/tractusx-edc10-onboarding) first (who the participants are), then
 this one, then the [Industry Core](https://github.com/ma3u/tractusx-edc10-industry-core).
+
+## The workspace
+
+All collections, the OpenAPI specs, the glossary and a script that starts and stops the stacks are in one
+repo: [tractusx-bruno-workspace](https://github.com/ma3u/tractusx-bruno-workspace).
