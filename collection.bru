@@ -2,6 +2,16 @@ meta {
   name: Tractus-X EDC 1.0 data exchange (local stack)
 }
 
+auth {
+  mode: apikey
+}
+
+auth:apikey {
+  key: X-Api-Key
+  value: {{connector_api_key}}
+  placement: header
+}
+
 docs {
   # Tractus-X data exchange: local walkthrough
 

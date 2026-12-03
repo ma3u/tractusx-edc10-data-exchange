@@ -2,16 +2,17 @@ meta {
   name: 02-Negotiate the contract (EDR)
   type: http
   seq: 2
+  tags: [
+    consume
+    positive
+    edc
+  ]
 }
 
 post {
   url: {{consumer_mgmt}}/edrs
   body: json
-  auth: none
-}
-
-headers {
-  X-Api-Key: {{connector_api_key}}
+  auth: inherit
 }
 
 body:json {

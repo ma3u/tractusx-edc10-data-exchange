@@ -2,16 +2,17 @@ meta {
   name: 05-Create the contract definition
   type: http
   seq: 5
+  tags: [
+    provide
+    positive
+    edc
+  ]
 }
 
 post {
   url: {{provider_mgmt}}/contractdefinitions
   body: json
-  auth: none
-}
-
-headers {
-  X-Api-Key: {{connector_api_key}}
+  auth: inherit
 }
 
 body:json {

@@ -2,16 +2,17 @@ meta {
   name: 03-Wait for the EDR
   type: http
   seq: 3
+  tags: [
+    consume
+    positive
+    edc
+  ]
 }
 
 post {
   url: {{consumer_mgmt}}/edrs/request
   body: json
-  auth: none
-}
-
-headers {
-  X-Api-Key: {{connector_api_key}}
+  auth: inherit
 }
 
 body:json {

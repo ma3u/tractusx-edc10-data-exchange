@@ -2,16 +2,17 @@ meta {
   name: 01-Find the offer in the catalog
   type: http
   seq: 1
+  tags: [
+    consume
+    positive
+    edc
+  ]
 }
 
 post {
   url: {{consumer_mgmt}}/catalog/request
   body: json
-  auth: none
-}
-
-headers {
-  X-Api-Key: {{connector_api_key}}
+  auth: inherit
 }
 
 body:json {

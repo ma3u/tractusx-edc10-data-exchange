@@ -2,16 +2,17 @@ meta {
   name: 02-Delete the usage policy
   type: http
   seq: 2
+  tags: [
+    cleanup
+    positive
+    edc
+  ]
 }
 
 delete {
   url: {{provider_mgmt}}/policydefinitions/{{usage_policy_id}}
   body: none
-  auth: none
-}
-
-headers {
-  X-Api-Key: {{connector_api_key}}
+  auth: inherit
 }
 
 tests {

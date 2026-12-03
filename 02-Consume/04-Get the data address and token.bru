@@ -2,20 +2,21 @@ meta {
   name: 04-Get the data address and token
   type: http
   seq: 4
+  tags: [
+    consume
+    positive
+    edc
+  ]
 }
 
 get {
   url: {{consumer_mgmt}}/edrs/{{transfer_process_id}}/dataaddress?auto_refresh=true
   body: none
-  auth: none
+  auth: inherit
 }
 
 params:query {
   auto_refresh: true
-}
-
-headers {
-  X-Api-Key: {{connector_api_key}}
 }
 
 tests {

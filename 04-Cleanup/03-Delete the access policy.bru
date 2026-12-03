@@ -2,16 +2,17 @@ meta {
   name: 03-Delete the access policy
   type: http
   seq: 3
+  tags: [
+    cleanup
+    positive
+    edc
+  ]
 }
 
 delete {
   url: {{provider_mgmt}}/policydefinitions/{{access_policy_id}}
   body: none
-  auth: none
-}
-
-headers {
-  X-Api-Key: {{connector_api_key}}
+  auth: inherit
 }
 
 tests {

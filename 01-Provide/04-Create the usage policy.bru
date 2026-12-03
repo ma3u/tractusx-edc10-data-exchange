@@ -2,16 +2,17 @@ meta {
   name: 04-Create the usage policy
   type: http
   seq: 4
+  tags: [
+    provide
+    positive
+    edc
+  ]
 }
 
 post {
   url: {{provider_mgmt}}/policydefinitions
   body: json
-  auth: none
-}
-
-headers {
-  X-Api-Key: {{connector_api_key}}
+  auth: inherit
 }
 
 body:json {

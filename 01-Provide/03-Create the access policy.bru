@@ -2,16 +2,17 @@ meta {
   name: 03-Create the access policy
   type: http
   seq: 3
+  tags: [
+    provide
+    positive
+    edc
+  ]
 }
 
 post {
   url: {{provider_mgmt}}/policydefinitions
   body: json
-  auth: none
-}
-
-headers {
-  X-Api-Key: {{connector_api_key}}
+  auth: inherit
 }
 
 body:json {

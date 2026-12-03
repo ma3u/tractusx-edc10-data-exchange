@@ -21,3 +21,24 @@ In the Bruno app: open this folder, select the environment **edc10-local**, then
 | EDR token | stored in the EDR | held and renewed by the consumer's siglet, returned by `/v4/edrs/{id}/dataaddress` (`tx.edc.edr.dataplane.token.url`) |
 | Wallets | IdentityHub 0.x, `v1alpha`, base64 participant ids | IdentityHub 1.0, `/v1/participants/<id>`, plain ids, super-user API key of the stack |
 | Credentials | VCDM 1.1 JWT, incl. UsagePurposeCredential | VCDM 2.0 JOSE: Membership, BPN, DataExchangeGovernance |
+
+## Tags and auth
+
+The connectors' API key is set **once**, on the collection (*Collection settings → Auth*: API Key,
+`X-Api-Key: {{connector_api_key}}`); folders and the Management API requests inherit it. The requests to the data plane
+and the data server have no auth: the data plane wants the EDR token.
+
+Every request carries tags for the Runner's **Include / Exclude tags** and the CLI's `--tags` / `--exclude-tags`:
+
+| You want | CLI | Requests |
+|---|---|---|
+| Is the stack up? | `--tags=smoke` | 2 |
+| Everything but the refusals | `--exclude-tags=negative` | 16 |
+
+Tags: `smoke`, `provide`, `consume`, `cleanup` (the folders), `positive` / `negative`, and the component: `edc`,
+`dataplane`, `submodel-server`, `identityhub`.
+
+## The other collections
+
+[Onboarding and identity](https://github.com/ma3u/tractusx-edc10-onboarding) first (who the participants are), then
+this one, then the [Industry Core](https://github.com/ma3u/tractusx-edc10-industry-core).
